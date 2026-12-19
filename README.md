@@ -13,6 +13,14 @@ Create, edit, voice, subtitle, and export short-form video projects in a local A
 
 > Provider integrations are explicit and optional. Missing credentials should use mock/local behavior rather than make paid calls automatically.
 
+## Demo
+
+<video src="./demos/ai-video-maker-demo.mp4" controls width="720">
+  Your browser does not support the video tag.
+</video>
+
+[Download or view the demo](demos/ai-video-maker-demo.mp4)
+
 ## Highlights
 
 - AI-assisted content briefs and scripts
