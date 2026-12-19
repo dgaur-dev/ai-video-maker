@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.log
+apps/backend/data/*.json
+apps/backend/uploads/
+apps/backend/renders/
+apps/backend/data/projects.json
+apps/backend/data/assets.json
