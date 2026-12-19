@@ -1,5 +1,5 @@
 {
-  "name": "@video-maker/frontend",
+  "name": "@ai-video-maker/frontend",
   "private": true,
   "type": "module",
   "scripts": {

@@ -66,7 +66,7 @@ async function createBackdrop(file: string, width: number, height: number, title
     "-fill", "white", "-font", font, "-gravity", "center", "-pointsize", width > 1500 ? "92" : "72",
     "-annotate", "+0-120", title,
     "-fill", "#c7d2fe", "-pointsize", width > 1500 ? "48" : "38",
-    "-annotate", "+0+80", "Video Maker",
+    "-annotate", "+0+80", "AI Video Maker",
     file
   ]);
 }

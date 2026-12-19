@@ -19,4 +19,4 @@ app.get("/api/health", (_req, res) => res.json({ ok: true, groqConfigured: Boole
 app.use("/api", apiRouter);
 app.use(errorHandler);
 
-app.listen(env.port, () => console.log(`Video Maker backend running at http://localhost:${env.port}`));
+app.listen(env.port, () => console.log(`AI Video Maker backend running at http://localhost:${env.port}`));

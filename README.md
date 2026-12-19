@@ -1,99 +1,107 @@
-# Video Maker - Phase 1
+# AI Video Maker
 
-Phase 1 is the working dashboard and AI content-planning monorepo. It includes an Express/TypeScript API, React/TypeScript/Vite UI, Groq-backed script generation, mock video and voiceover providers, request validation, centralized errors, and local JSON persistence with optional MongoDB storage.
+Create, edit, voice, subtitle, and export short-form video projects in a local AI-assisted content workflow.
 
-The content planner sends a validated brief to the backend. The backend uses Groq when configured, otherwise a clearly identified mock script; every successful result is saved and appears on the dashboard. Mock video and voiceover endpoints provide explicit completion responses without calling external paid services. Human review and publishing are not automated.
+![Phase](https://img.shields.io/badge/status-Phase%202-blue)
+![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)
+![Frontend](https://img.shields.io/badge/frontend-React%20%2B%20Vite-61DAFB)
+![Backend](https://img.shields.io/badge/backend-Express%20%2B%20TypeScript-3178C6)
 
-# Video Maker - Phase 2
+## Overview
 
-Phase 2 extends the application with media uploads, projects/scenes, and an FFmpeg render engine. FFmpeg and ImageMagick are used locally for 1080x1920 or 1920x1080 MP4 exports. Text overlays are rendered to an image by ImageMagick and composited by FFmpeg.
+**AI Video Maker** is a monorepo for turning content briefs into structured scenes and exportable vertical or landscape videos. It combines a React dashboard, an Express/TypeScript API, local media handling, FFmpeg rendering, optional Groq planning, and optional ElevenLabs voiceover generation.
 
-macOS:
+> Provider integrations are explicit and optional. Missing credentials should use mock/local behavior rather than make paid calls automatically.
 
-```bash
-brew install ffmpeg imagemagick
+## Highlights
+
+- AI-assisted content briefs and scripts
+- Scene-based project editing
+- MP4/MOV image and audio uploads
+- 9:16 Reels/Shorts and 16:9 exports
+- Local FFmpeg rendering
+- Text overlays and SRT/ASS subtitles
+- Optional Groq script generation
+- Optional ElevenLabs voiceover generation
+- Project approval/export workflow
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite, Tailwind CSS |
+| Backend | Express, TypeScript |
+| Media | FFmpeg, ImageMagick |
+| AI/providers | Groq, ElevenLabs |
+| Persistence | Local JSON, optional MongoDB |
+
+## Project structure
+
+```text
+apps/
+  backend/    Express API, providers, project storage, renderer
+  frontend/   React dashboard and video editor
+packages/
+  shared/     Reserved for shared contracts
 ```
 
-Phase 2 workflow:
+## Phase 1: Content planning
 
-1. Generate or select a Phase 1 content project.
-2. Open **Create Video**.
-3. Create a project from content.
-4. Upload MP4/MOV/JPG/PNG/audio assets.
-5. Assign assets and edit scene text/duration.
-6. Choose Reels, Shorts, or landscape preset.
-7. Render and preview the MP4.
+Phase 1 provides the dashboard and AI content-planning workflow:
 
-ElevenLabs and Runway variables are prepared in `.env.example` but paid calls are not made automatically. Real credentials and explicit provider actions are required for later integrations.
+- Create a validated content brief.
+- Generate a title, script, scenes, on-screen copy, caption, hashtags, and CTA.
+- Use Groq when configured or a clearly identified mock provider.
+- Review and save generated content locally.
 
-Phase 2 also includes scene add/edit/delete/reorder, asset preview/delete, mock or ElevenLabs voiceover generation, subtitle SRT/ASS generation, project approval/rejection/export states, and FFmpeg voice/music mixing.
+Mock video and voiceover endpoints complete explicitly and do not call paid services.
 
-ElevenLabs is called only from the explicit voiceover Generate action. Set `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` in `.env` to enable real calls; `ELEVENLABS_MODEL_ID` optionally selects the model (default `eleven_multilingual_v2`). Missing credentials use a local mock WAV asset.
+## Phase 2: Media and rendering
 
-### Phase 2 verification
+Phase 2 adds a scene/project workflow and local export engine:
 
-1. Start the app with `npm run dev`.
-2. Generate a content plan and open **Create Video**.
-3. Create a project from the generated content.
-4. Upload media and assign it to scenes.
-5. Edit scenes, reorder/delete/add scenes, and select background music.
-6. Generate mock voiceover (or configure ElevenLabs).
-7. Enable subtitles and render.
-8. Preview and download the MP4, then manually Approve or Reject.
+1. Generate or select content.
+2. Create a video project.
+3. Upload MP4, MOV, JPG, PNG, MP3, or WAV assets.
+4. Assign media and edit scene copy/duration.
+5. Select a preset and optional background music.
+6. Generate voiceover/subtitles.
+7. Render, preview, approve, and download.
 
-Remaining limitations:
-- The installed FFmpeg build does not provide `drawtext` or `subtitles` filters, so visible subtitles are composited as ImageMagick PNG overlays while SRT/ASS sidecars are also generated.
-- ElevenLabs real calls require valid account/voice credentials and explicit user actions.
-- Runway integration remains planned and is not a Phase 2 paid call.
-- Scene audio from uploaded MP4 is preserved where FFprobe detects an audio stream.
-- FFmpeg audio mixing has basic volume/fade support; complex per-clip timelines are not yet a full professional editor.
+### macOS prerequisites
 
-## Architecture
-
-- `apps/frontend`: React, Tailwind CSS, and Vite dashboard.
-- `apps/backend`: Express REST API and business/provider modules.
-- `apps/backend/src/modules/providers`: provider abstractions and integrations.
-- `apps/backend/src/services/storage.ts`: MongoDB repository with local JSON fallback.
-- `packages/shared`: reserved for shared Phase 1+ contracts.
-
-The UI calls the backend only; Groq and future provider credentials remain server-side.
-
-## macOS installation
+```bash
+brew install node ffmpeg imagemagick
+```
 
 Node.js 22+ and npm are recommended.
-
-```bash
-brew install node mongodb-community ffmpeg
-brew services start mongodb-community
-```
-
-If MongoDB is not wanted, skip it and the application will use `apps/backend/data/content.json`. MongoDB and FFmpeg are optional for the Phase 1 flow; FFmpeg is required for later media-processing phases.
 
 ## Install
 
 ```bash
-cd /Users/divyanshu/Documents/ai-projects/video-maker
+git clone https://github.com/dgaur-dev/ai-video-maker.git
+cd ai-video-maker
 npm install
 cp .env.example .env
-```
-
-For Groq:
-
-1. Create a Groq API key in the Groq Console.
-2. Put it in `.env` as `GROQ_API_KEY=gsk_...`.
-3. Restart the backend.
-
-Without a Groq key, script generation uses a clearly identified mock provider and the app remains fully usable. No paid API call is made on startup or tests.
-
-## Run locally
-
-```bash
 npm run dev
 ```
 
 - Frontend: http://localhost:5175
 - Backend: http://localhost:4100
 - Health: http://localhost:4100/api/health
+
+## Environment
+
+Configure [.env.example](.env.example) as needed. Provider credentials are optional and should remain server-side.
+
+```env
+GROQ_API_KEY=
+ELEVENLABS_API_KEY=
+ELEVENLABS_VOICE_ID=
+ELEVENLABS_MODEL_ID=eleven_multilingual_v2
+```
+
+Never commit `.env`, API keys, generated media, uploads, or secrets.
 
 ## Build and test
 
@@ -102,18 +110,30 @@ npm run build
 npm test
 ```
 
-## Environment
-
-See [.env.example](.env.example). Provider and Mongo variables are optional in Phase 1. Do not commit `.env`, API keys, generated media, or secrets.
-
-## API
+## Main API routes
 
 - `GET /api/health`
 - `GET /api/dashboard`
+- `GET /api/content`
 - `POST /api/content/generate`
-- `POST /api/providers/video/generate`
+- `GET /api/projects`
+- `POST /api/projects/from-content/:contentId`
+- `POST /api/render/:id`
 - `POST /api/providers/voice/generate`
 
-## Phase 1 behavior
+## Current limitations
 
-The content planner sends a validated brief to the backend. The backend uses Groq when configured, otherwise a mock script; every successful result is saved and appears on the dashboard. Mock video and voiceover endpoints provide explicit completion responses without calling external paid services. Human review and publishing are not automated.
+- Rendering is a simple scene compositor, not a full professional NLE.
+- The bundled FFmpeg setup may not provide every `drawtext`/`subtitles` filter, so visible subtitles are composited as ImageMagick overlays.
+- ElevenLabs and Runway credentials must be valid and calls should remain explicit.
+- Scene audio is preserved when FFprobe detects an audio stream.
+- Real footage and human/instructor recordings are recommended for final academy marketing.
+- Paid provider usage can incur account charges.
+
+## Contributing
+
+Issues and pull requests are welcome. Please do not submit secrets or generated media.
+
+## License
+
+Add a license appropriate for this project before public distribution.

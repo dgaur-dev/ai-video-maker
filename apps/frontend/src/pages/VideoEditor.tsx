@@ -102,7 +102,7 @@ export default function VideoEditor() {
             {project.status==="ready_for_review"&&<button onClick={()=>sceneAction("/reject")} className="rounded border px-4 py-2">Reject</button>}
             {project.status==="approved"&&<button onClick={()=>sceneAction("/exported")} className="rounded border px-4 py-2">Mark exported</button>}
           </div>
-          {project.scenes.some(scene => !scene.assetId) && <p className="mt-3 rounded bg-amber-50 p-3 text-sm text-amber-800">Scenes without assigned media use a branded Video Maker backdrop. Upload a real photo/video and assign it to the scene if you need human or classroom footage; the app does not synthesize a person from text.</p>}
+          {project.scenes.some(scene => !scene.assetId) && <p className="mt-3 rounded bg-amber-50 p-3 text-sm text-amber-800">Scenes without assigned media use a branded AI Video Maker backdrop. Upload a real photo/video and assign it to the scene if you need human or classroom footage; the app does not synthesize a person from text.</p>}
           {project.outputPath&&<div className="mt-4"><video className="max-h-[520px] w-full rounded bg-black" controls src={`http://localhost:4100/${project.outputPath}`}/><a className="mt-2 inline-block rounded border px-3 py-2" href={`http://localhost:4100/${project.outputPath}`} download>Download MP4</a></div>}
         </div>
         <div className="grid gap-5 xl:grid-cols-[1fr_280px]">

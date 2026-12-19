@@ -20,7 +20,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 md:flex">
       <aside className="bg-ink text-white md:w-64 md:min-h-screen">
-        <div className="px-5 py-6 text-lg font-bold">Video <span className="text-indigo-400">Maker</span></div>
+        <div className="px-5 py-6 text-lg font-bold">AI Video <span className="text-indigo-400">Maker</span></div>
         <nav className="flex gap-1 overflow-x-auto px-3 pb-3 md:flex-col">
           {nav.map(([to, label, Icon]) => (
             <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => `flex shrink-0 items-center gap-3 rounded-lg px-3 py-2.5 text-sm ${isActive ? "bg-indigo-600" : "text-slate-300 hover:bg-slate-800"}`}>

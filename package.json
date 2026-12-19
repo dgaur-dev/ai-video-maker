@@ -1,12 +1,12 @@
 {
-  "name": "video-maker",
+  "name": "ai-video-maker",
   "private": true,
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
-    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev -w @video-maker/backend\" \"npm run dev -w @video-maker/frontend\"",
-    "build": "npm run build -w @video-maker/backend && npm run build -w @video-maker/frontend",
-    "test": "npm run test -w @video-maker/backend",
-    "start": "npm run start -w @video-maker/backend"
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev -w @ai-video-maker/backend\" \"npm run dev -w @ai-video-maker/frontend\"",
+    "build": "npm run build -w @ai-video-maker/backend && npm run build -w @ai-video-maker/frontend",
+    "test": "npm run test -w @ai-video-maker/backend",
+    "start": "npm run start -w @ai-video-maker/backend"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
